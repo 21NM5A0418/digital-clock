@@ -110,13 +110,13 @@
                 ampm.innerHTML = "AM";
             }
 
-            let options = {
+            let dateformat = {
                 weekday: "long",
                 day: "numeric",
                 month: "long",
                 year: "numeric"
             };
-
+            date.innerHTML = a.toLocaleDateString("en-US", dateformat);
         }
 
         Clock();
