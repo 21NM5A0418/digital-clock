@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000;
+        }
+
+        .digital-clock {
+            text-align: center;
+            border: 1px solid #B3E5FC;
+            border-radius: 25px;
+            padding: 30px 90px;
+            box-shadow: 0px 0px 20px #B3E5FC;
+        }
+
+        h2 {
+            color: #aaa;
+            font-size: 18px;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        .clock {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            color: rgb(28, 186, 173);
+            text-shadow: 0px 0px 30px #B3E5FC;
+        }
+
+        .am-pm {
+            font-size: 2rem;
+            margin-left: 20px;
+        }
+
+        .date {
+            color: #aaa;
+            margin-top: 25px;
+            font-size: 17px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="digital-clock">
+        <h2>Digital Clock</h2>
+        <div class="clock">
+            <div id="hr">3</div>
+            <span>:</span>
+            <div id="min">30</div>
+            <span>:</span>
+            <div id="sec">45</div>
+            <div class="am-pm">AM</div>
+        </div>
+        <div class="date" id="date">Tuesday, 6 December 2026</div>
+    </div>
+    <script>
+        const hr = document.getElementById("hr");
+        const min = document.getElementById("min");
+        const sec = document.getElementById("sec");
+        const ampm = document.querySelector(".am-pm");
+        const date = document.getElementById("date");
+
+        function Clock() {
+
+            let a = new Date();
+
+            let h = a.getHours();
+            let m = a.getMinutes();
+            let s = a.getSeconds();
+
+            h = h % 12 || 12;
+
+            if (h < 10) {
+                hr.innerHTML = "0" + h;
+            } else {
+                hr.innerHTML = h;
+            }
+            if (m < 10) {
+                min.innerHTML = "0" + m;
+            } else {
+                min.innerHTML = m;
+            }
+            if (s < 10) {
+                sec.innerHTML = "0" + s;
+            } else {
+                sec.innerHTML = s;
+            }
+
+            if (a.getHours() >= 12) {
+                ampm.innerHTML = "PM";
+            } else {
+                ampm.innerHTML = "AM";
+            }
+
+            let options = {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            };
+
+        }
+
+        Clock();
+        setInterval(Clock, 1000);
+
+    </script>
+
+</body>
+
+</html>
